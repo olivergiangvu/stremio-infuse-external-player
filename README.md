@@ -1,24 +1,7 @@
-# stremio-infuse-external-player
+# Stremio → Infuse external player (legacy experiment)
 
-Use with Stremio Web 5.0 on macOS
+An older macOS proof of concept for Stremio Web 5.0 that attempted to forward MPV-style playback links to Infuse through an AppleScript URL handler.
 
-Select External Player as MPV
+**Status:** historical source reference only. No current supported installer, maintained release or verified compatibility with modern Stremio/Infuse/macOS is provided. Do not register this handler as a production default based solely on the historical example.
 
-The Apple Script use for this:
-
-     on open location schemeUrl
-	set a to "https:"
-	set oldDelims to AppleScript's text item delimiters
-	-- This saves Applescript's old text item delimiters to the variable oldDelims.
-	set newDelims to {"mpv://https"}
-	-- This sets the variable newDelims to our new custom url handler prefix and the prefix for the page number argument.
-	set AppleScript's text item delimiters to newDelims
-	-- This sets Applescript's text item delimiters to the newDelims.
-	set param to item 2 of the text items of schemeUrl
-	set pa to a & param
-	
-	-- display alert "done " & pa
-	do shell script "open -g 'infuse://x-callback-url/play?url='" & pa
-	-- This display the result
-    end open location
-
+The original experiment is preserved in [README history](https://github.com/olivergiangvu/stremio-infuse-external-player/commits/HEAD/README.md). Review the URL parsing and shell invocation before adapting it; untrusted URLs must not be interpolated into shell commands. No automatic installation is performed by this repository.
